@@ -16,8 +16,11 @@ Commit and push. The site updates in about a minute.
 3. Under **Build and deployment**, set **Source** to *Deploy from a branch*, then choose **Branch:** `main` and the **/ (root)** folder, and click **Save**.
 4. After about a minute the site is live at `https://mehrabwv.github.io/me/`.
 
-## QR code
-Tap **Share this page** on the site to show a QR code. Use **Save QR** to download it as a PNG for printing or for a slide.
+## QR codes
+- **Share this page** (bottom of the site) shows a QR code for the whole page.
+- The small **QR button** next to each link shows a QR code for just that profile, so someone can scan it instead of you opening the link.
+
+In the pop-up, **Copy link** copies that QR's link and **Save QR** downloads it as a PNG (e.g. `github-qr.png`).
 The QR code points to the page URL, so you can change your links any time without reprinting it.
 
 ## Files

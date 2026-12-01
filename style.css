@@ -61,7 +61,24 @@ h1 { margin: 0 0 6px; font-size: 1.6rem; }
 
 .links { display: flex; flex-direction: column; gap: 12px; }
 
+/* One row = big link button + small square QR button */
+.row { display: flex; gap: 8px; }
+
+.qr-btn {
+  flex: 0 0 56px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--button);
+  color: var(--button-text);
+  font-size: 1.3rem;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.qr-btn:hover, .qr-btn:focus-visible { opacity: 1; transform: translateY(-2px); }
+
 .link {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 14px;
