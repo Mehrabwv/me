@@ -1,27 +1,36 @@
 # me
 All my social profiles and contact links in one place.
 
-Live site: **https://mehrabwv.github.io/me/** (once GitHub Pages is turned on, see below)
+Live site: **https://mehrabwv.github.io/me/** (password-protected)
 
 ## Editing your links
 Open **`links.js`**, the only file you need to change:
 - `PROFILE`: your name, a one-line bio, and an optional photo.
-- `LINKS`: one block per button (label, url, icon). Add, remove or reorder blocks.
+- `LINKS`: one block per button (label, url, icon, and an optional username). Add, remove or reorder blocks.
 
-Commit and push. The site updates in about a minute.
+Commit to `main`. GitHub Actions rebuilds and re-encrypts the site in about a minute (see the **Actions** tab).
 
-## Turning on GitHub Pages (one time)
-1. Merge this code into the `main` branch.
-2. On GitHub, open the repo and go to **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to *Deploy from a branch*, then choose **Branch:** `main` and the **/ (root)** folder, and click **Save**.
-4. After about a minute the site is live at `https://mehrabwv.github.io/me/`.
+## How the password protection works
+- On every push to `main`, `.github/workflows/deploy.yml` runs `build.js`. It bundles the page into one file and encrypts it with [StatiCrypt](https://github.com/robinmoisson/staticrypt) using the `SITE_PASSWORD` secret.
+- Visitors see a password box. The page is decrypted in their browser only if the password is right.
+- The **Share this page** QR code contains an unlock code, so **anyone who scans it gets straight in** without typing the password. Only share that QR with people you want to have access.
+- The page is marked `noindex`, so search engines won't list it.
+- ⚠️ The encrypted *site* hides your info, but the *repo* source (`links.js`) is readable by anyone while the repo is public. Make the repo private to fully hide it (needs GitHub Pro, which is free with the GitHub Student Developer Pack).
+
+## One-time setup
+1. **Add the password:** go to **Settings → Secrets and variables → Actions → New repository secret**. Name it `SITE_PASSWORD` and use at least 14 characters as the value.
+2. **Switch Pages to Actions:** go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+3. **Run it:** go to **Actions → Deploy site → Run workflow** (or just push any change).
+
+## Changing the password
+Update the `SITE_PASSWORD` secret, then re-run the workflow. ⚠️ This **changes the QR unlock code**, so old printed QR codes will show the password box instead. Make and print a new QR afterwards.
+(Don't change `SALT` in `build.js` either, for the same reason.)
 
 ## QR codes
-- **Share this page** (bottom of the site) shows a QR code for the whole page.
-- The small **QR button** next to each link shows a QR code for just that profile, so someone can scan it instead of you opening the link.
+- **Share this page** shows a QR code for the whole page, with the unlock code included.
+- The small **QR button** next to each link shows a QR code for just that profile.
 
-In the pop-up, **Copy link** copies that QR's link and **Save QR** downloads it as a PNG (e.g. `github-qr.png`).
-The QR code points to the page URL, so you can change your links any time without reprinting it.
+In the pop-up, **Copy link** copies that QR's link and **Save QR** downloads it as a PNG.
 
 ## Files
 | File | What it does |
@@ -30,3 +39,10 @@ The QR code points to the page URL, so you can change your links any time withou
 | `index.html` | Page structure |
 | `style.css` | Colors and layout (theme colors are at the top) |
 | `app.js` | Builds the buttons and the QR pop-up from `links.js` |
+| `build.js` | Bundles and encrypts the site (run by GitHub Actions) |
+| `.github/workflows/deploy.yml` | Runs `build.js` and publishes to GitHub Pages |
+| `package.json` | Pins the StatiCrypt version used by the build |
+
+## Previewing locally (optional)
+Open `index.html` through any local web server to see the unencrypted page.
+To test the encrypted build, run `npm ci` and then `SITE_PASSWORD='your-long-password' node build.js`, and open `dist/index.html`.
