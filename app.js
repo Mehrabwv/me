@@ -20,6 +20,23 @@ if (PROFILE.photo) {
 document.getElementById("name").textContent = PROFILE.name;
 document.getElementById("bio").textContent = PROFILE.bio;
 
+// Guess the username from a link when links.js doesn't give one:
+//   "https://github.com/mehrabwv"          -> "@mehrabwv"
+//   "https://www.linkedin.com/in/jane-doe/" -> "@jane-doe"
+//   "mailto:me@example.com"                 -> "me@example.com"
+function usernameFromUrl(url) {
+  if (url.startsWith("mailto:")) return url.slice(7).split("?")[0];
+  if (url.startsWith("tel:")) return url.slice(4);
+  try {
+    const parts = new URL(url).pathname.split("/").filter(Boolean); // drop empty bits
+    const last = parts[parts.length - 1];
+    if (!last) return "";
+    return last.startsWith("@") ? last : "@" + last; // YouTube links already have "@"
+  } catch {
+    return ""; // not a valid URL: show no username
+  }
+}
+
 // ---- 2. One row per link: [ big link button ][ small QR button ] ----
 const linksBox = document.getElementById("links");
 for (const link of LINKS) {
@@ -35,8 +52,12 @@ for (const link of LINKS) {
     a.target = "_blank";
     a.rel = "noopener";
   }
-  a.innerHTML = `<i class="${link.icon}"></i><span></span>`;
-  a.querySelector("span").textContent = link.label;
+  a.innerHTML = `<i class="${link.icon}"></i>
+    <span class="text"><span class="label"></span><span class="username"></span></span>`;
+  a.querySelector(".label").textContent = link.label;
+  const username = link.username ?? usernameFromUrl(link.url);
+  if (username) a.querySelector(".username").textContent = username;
+  else a.querySelector(".username").remove();
 
   // The small button: shows a QR code for this one link instead
   const qrBtn = document.createElement("button");

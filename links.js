@@ -18,6 +18,10 @@ const PROFILE = {
 //           Examples: "fa-brands fa-youtube", "fa-brands fa-tiktok",
 //           "fa-brands fa-x-twitter", "fa-brands fa-discord",
 //           "fa-solid fa-envelope", "fa-solid fa-file-pdf"
+//   username : (optional) text shown under the label. If you leave it
+//              out, it's taken from the end of the url automatically,
+//              e.g. ".../in/jane-doe" shows "@jane-doe".
+//              Set username: "" to show nothing.
 //
 // To remove a button, delete its { ... } block.
 // To add one, copy a block and change the values.
