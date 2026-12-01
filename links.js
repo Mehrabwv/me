@@ -29,7 +29,7 @@ const PROFILE = {
 const LINKS = [
   {
     label: "Instagram",
-    url: "https://instagram.com/YOUR_USERNAME",            // TODO
+    url: "https://instagram.com/its_me.hrab",            // TODO
     icon: "fa-brands fa-instagram",
   },
   {
