@@ -1,0 +1,46 @@
+// ============================================================
+//  EDIT THIS FILE to change what your page shows.
+//  You never need to touch index.html, style.css or app.js.
+// ============================================================
+
+const PROFILE = {
+  name: "Mehrab",                       // Your name, shown at the top
+  bio: "Electrical Engineering @ ASU · Arduino & hardware projects",
+  photo: "",                            // e.g. "photo.jpg" (put the file in this repo). Leave "" to show your initials.
+};
+
+// Each entry becomes one button on the page, in this order.
+//   label : text on the button
+//   url   : your profile link (use the normal https:// link;
+//           phones open the app automatically if it's installed)
+//   icon  : a Font Awesome icon name. Browse more at
+//           https://fontawesome.com/search?ic=brands
+//           Examples: "fa-brands fa-youtube", "fa-brands fa-tiktok",
+//           "fa-brands fa-x-twitter", "fa-brands fa-discord",
+//           "fa-solid fa-envelope", "fa-solid fa-file-pdf"
+//
+// To remove a button, delete its { ... } block.
+// To add one, copy a block and change the values.
+
+const LINKS = [
+  {
+    label: "Instagram",
+    url: "https://instagram.com/YOUR_USERNAME",            // TODO
+    icon: "fa-brands fa-instagram",
+  },
+  {
+    label: "GitHub",
+    url: "https://github.com/mehrabwv",
+    icon: "fa-brands fa-github",
+  },
+  {
+    label: "LinkedIn",
+    url: "https://www.linkedin.com/in/YOUR_USERNAME",      // TODO
+    icon: "fa-brands fa-linkedin",
+  },
+  {
+    label: "Email",
+    url: "mailto:YOUR_EMAIL@example.com",                  // TODO
+    icon: "fa-solid fa-envelope",
+  },
+];
