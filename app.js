@@ -73,7 +73,10 @@ for (const link of LINKS) {
 }
 
 // ---- 3. QR code pop-up (used by the Share button AND each link's QR button) ----
-const pageUrl = window.location.href.split("#")[0];
+// On the live (password-protected) site, build.js sets window.SHARE_URL to a
+// link that unlocks the page automatically, so the Share QR lets people in
+// without typing the password. Locally it's just the normal address.
+const pageUrl = window.SHARE_URL || window.location.href.split("#")[0];
 const modal = document.getElementById("qr-modal");
 let qr = null; // the QR drawer, created the first time it's needed
 
@@ -89,7 +92,8 @@ function showQR(text, title, name) {
     qr.makeCode(text); // redraw the same box with new text
   }
   document.getElementById("qr-title").textContent = title;
-  document.getElementById("qr-url").textContent = text;
+  // Show the address without the long "#staticrypt_pwd=..." unlock code
+  document.getElementById("qr-url").textContent = text.split("#")[0];
   currentText = text;
 
   // The library draws on a <canvas>; turn it into a PNG for "Save QR"

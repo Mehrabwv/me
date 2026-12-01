@@ -1,0 +1,11 @@
+{
+  "name": "me",
+  "private": true,
+  "description": "Links page; build.js encrypts it for GitHub Pages",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "staticrypt": "3.5.4"
+  }
+}
