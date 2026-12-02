@@ -87,8 +87,8 @@ function showQR(text, title, name) {
   if (!qr) {
     qr = new QRCode(document.getElementById("qr"), {
       text: text,
-      width: 220,
-      height: 220,
+      width: 248,
+      height: 248,
       correctLevel: QRCode.CorrectLevel.M,
     });
   } else {
@@ -118,7 +118,30 @@ document.getElementById("share-btn").addEventListener("click", () =>
 
 let closeTimer = null; // pending "slide away" after a swipe
 
+// Keep the screen on while a QR code is showing, so it doesn't dim or lock
+// while someone scans it. (Websites can't raise the brightness itself.)
+let wakeLock = null;
+async function keepScreenOn() {
+  try {
+    if ("wakeLock" in navigator && !wakeLock) {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });
+    }
+  } catch {
+    wakeLock = null; // not allowed here (e.g. battery saver): the QR still works
+  }
+}
+function letScreenSleep() {
+  if (wakeLock) wakeLock.release().catch(() => {});
+  wakeLock = null;
+}
+// The phone drops the wake lock when you switch apps; take it back on return
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && !modal.hidden && !modal.classList.contains("closing")) keepScreenOn();
+});
+
 function openModal() {
+  keepScreenOn();
   clearTimeout(closeTimer); // a sheet opened right after a swipe must not be closed by it
   closeTimer = null;
   modal.classList.remove("closing");
@@ -129,6 +152,7 @@ function openModal() {
 }
 
 function closeModal() {
+  letScreenSleep();
   clearTimeout(closeTimer);
   closeTimer = null;
   modal.hidden = true;

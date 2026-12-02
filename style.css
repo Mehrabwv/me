@@ -254,6 +254,16 @@ h1 {
 .modal.closing .modal-box { pointer-events: none; }
 
 .modal-box {
+  /* The QR sheet stays bright white in dark mode too: a white panel makes the
+     screen give off the most light, so codes scan easily in dim places */
+  --raised: #FFFFFF;
+  --paper: #EEF0F3;
+  --ink: #15171A;
+  --muted: #5B626C;
+  --rule: #D5D9DF;
+  --accent: #7A1F3D;
+  --on-accent: #FFFFFF;
+  color: var(--ink);
   position: relative;
   width: 100%;
   max-width: 460px;
