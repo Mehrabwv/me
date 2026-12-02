@@ -76,6 +76,11 @@ for (const link of LINKS) {
 // without typing the password. Locally it's just the normal address.
 const pageUrl = window.SHARE_URL || window.location.href.split("#")[0];
 const modal = document.getElementById("qr-modal");
+const sheet = modal.querySelector(".modal-box");
+
+// While the sheet is open, swipes on it must not scroll the page behind it
+// (on iPhones a leftover scroll would swallow the next tap)
+modal.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
 let qr = null; // the QR drawer, created the first time it's needed
 
 function showQR(text, title, name) {
@@ -102,7 +107,7 @@ function showQR(text, title, name) {
     if (canvas) download.href = canvas.toDataURL("image/png");
   }, 50);
 
-  modal.hidden = false;
+  openModal();
 }
 
 let currentText = pageUrl; // what "Copy link" copies
@@ -111,14 +116,34 @@ document.getElementById("share-btn").addEventListener("click", () =>
   showQR(pageUrl, "Scan to open this page", "my-links")
 );
 
-function closeModal() { modal.hidden = true; }
+let closeTimer = null; // pending "slide away" after a swipe
+
+function openModal() {
+  clearTimeout(closeTimer); // a sheet opened right after a swipe must not be closed by it
+  closeTimer = null;
+  modal.classList.remove("closing");
+  sheet.style.transform = "";
+  sheet.style.transition = "";
+  modal.hidden = false;
+  document.documentElement.classList.add("sheet-open"); // page behind can't scroll
+}
+
+function closeModal() {
+  clearTimeout(closeTimer);
+  closeTimer = null;
+  modal.hidden = true;
+  modal.classList.remove("closing");
+  sheet.style.transform = "";
+  sheet.style.transition = "";
+  document.documentElement.classList.remove("sheet-open");
+}
+
 document.getElementById("qr-close").addEventListener("click", closeModal);
 modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); }); // click outside
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
 // Swipe the sheet down to close it (the bar at the top is the handle).
 // Dragging it down 80px, or flicking it downwards, closes it; anything less springs back.
-const sheet = modal.querySelector(".modal-box");
 let dragStartY = null, dragY = 0;
 let lastY = 0, lastTime = 0, speed = 0; // speed of the finger as it lifts, in px per ms
 
@@ -147,12 +172,12 @@ function endDrag() {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   sheet.style.transition = reduceMotion ? "none" : "transform 180ms ease";
   if (dragY > 80 || (dragY > 20 && speed > 0.3)) {
-    sheet.style.transform = "translateY(100%)"; // slide away, then close
-    setTimeout(() => {
-      closeModal();
-      sheet.style.transform = "";
-      sheet.style.transition = "";
-    }, reduceMotion ? 0 : 180);
+    // Slide away, then close. "closing" lets taps through to the page straight away,
+    // so the next tap works even while the sheet is still sliding out.
+    modal.classList.add("closing");
+    document.documentElement.classList.remove("sheet-open");
+    sheet.style.transform = "translateY(100%)";
+    closeTimer = setTimeout(closeModal, reduceMotion ? 0 : 180);
   } else {
     sheet.style.transform = ""; // spring back
   }

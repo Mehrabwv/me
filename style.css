@@ -231,6 +231,19 @@ h1 {
 }
 .modal[hidden] { display: none; }
 
+/* While the sheet is open the page behind it stays still */
+.sheet-open,
+.sheet-open body { overflow: hidden; overscroll-behavior: none; }
+.modal { overscroll-behavior: contain; touch-action: none; }
+
+/* After a swipe: the sheet is sliding away, so let taps reach the page right away */
+.modal.closing {
+  pointer-events: none;
+  background: transparent;
+  transition: background-color 180ms ease;
+}
+.modal.closing .modal-box { pointer-events: none; }
+
 .modal-box {
   position: relative;
   width: 100%;
