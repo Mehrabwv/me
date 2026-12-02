@@ -10,8 +10,8 @@
 
   <!-- "Add to Home Screen" support (same tags are added to the password page by build.js) -->
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#E8EBEE" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181C" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,24 +25,16 @@
 </head>
 <body>
   <main class="sheet">
-    <!-- The header is drawn as a chip: your name is the part marking -->
-    <header class="chip">
-      <span class="pins" aria-hidden="true"></span>
-      <div class="package">
-        <span class="pin1" aria-hidden="true"></span>
-        <img id="photo" class="photo" alt="" hidden>
-        <div class="marking">
-          <h1 id="name"></h1>
-          <p id="code" class="code"></p>
-        </div>
-      </div>
-      <span class="pins" aria-hidden="true"></span>
+    <header class="intro">
+      <img id="photo" class="photo" alt="" hidden>
+      <h1 id="name"></h1>
+      <p id="code" class="code"></p>
     </header>
 
     <p id="bio" class="bio"></p>
 
-    <!-- Filled in by app.js: one "pin" per link in links.js -->
-    <nav id="links" class="pinout" aria-label="Links"></nav>
+    <!-- Filled in by app.js: one row per link in links.js -->
+    <nav id="links" class="links" aria-label="Links"></nav>
 
     <button id="share-btn" class="share-btn" type="button">
       <i class="fa-solid fa-qrcode" aria-hidden="true"></i>

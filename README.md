@@ -5,7 +5,7 @@ Live site: **https://mehrabwv.github.io/me/** (password-protected)
 
 ## Editing your links
 Open **`links.js`**, the only file you need to change:
-- `PROFILE`: your name (shown on the chip), the small code under it, a one-line bio, and an optional photo.
+- `PROFILE`: your name (shown large at the top), the small line under it, a one-line bio, and an optional photo.
 - `LINKS`: one block per button (label, url, icon, and an optional username). Add, remove or reorder blocks.
 
 Commit to `main`. GitHub Actions rebuilds and re-encrypts the site in about a minute (see the **Actions** tab).
@@ -49,7 +49,7 @@ In the pop-up, **Copy link** copies that QR's link and **Save QR** downloads it 
 | `app.js` | Builds the buttons and the QR pop-up from `links.js` |
 | `build.js` | Bundles and encrypts the site (run by GitHub Actions) |
 | `.github/workflows/deploy.yml` | Runs `build.js` and publishes to GitHub Pages |
-| `package.json` | Pins the versions of StatiCrypt, the icons (Font Awesome), the font (Barlow Semi Condensed) and the QR library |
+| `package.json` | Pins the versions of StatiCrypt, the icons (Font Awesome), the font (Hanken Grotesk) and the QR library |
 
 The icons, font and QR library are copied from `node_modules` into the published site at build time, so the page loads nothing from outside servers.
 

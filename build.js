@@ -27,11 +27,11 @@ function copyVendor(dest) {
     "node_modules/@fortawesome/fontawesome-free/css/all.min.css": "fontawesome/css/all.min.css",
     "node_modules/@fortawesome/fontawesome-free/webfonts": "fontawesome/webfonts",
     "node_modules/@fortawesome/fontawesome-free/LICENSE.txt": "fontawesome/LICENSE.txt",
-    "node_modules/@fontsource/barlow-semi-condensed/LICENSE": "fonts/barlow-LICENSE.txt",
+    "node_modules/@fontsource/hanken-grotesk/LICENSE": "fonts/hanken-grotesk-LICENSE.txt",
   };
-  for (const weight of [400, 500, 600]) {
-    const font = `barlow-semi-condensed-latin-${weight}-normal.woff2`;
-    files[`node_modules/@fontsource/barlow-semi-condensed/files/${font}`] = `fonts/${font}`;
+  for (const weight of [400, 500, 700]) {
+    const font = `hanken-grotesk-latin-${weight}-normal.woff2`;
+    files[`node_modules/@fontsource/hanken-grotesk/files/${font}`] = `fonts/${font}`;
   }
   for (const [from, to] of Object.entries(files)) {
     if (!fs.existsSync(from)) fail(`${from} is missing. Run "npm ci" first.`);
@@ -89,8 +89,8 @@ staticrypt(
   "--template-instructions", "This page is private. Scan the QR code you were given, or enter the password.",
   "--template-button", "Open",
   "--template-placeholder", "Password",
-  "--template-color-primary", "#8c1d40",
-  "--template-color-secondary", "#E8EBEE"
+  "--template-color-primary", "#7A1F3D",
+  "--template-color-secondary", "#F4F5F7"
 );
 fs.rmSync("build-tmp", { recursive: true, force: true });
 

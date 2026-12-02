@@ -13,9 +13,9 @@ const FILES = [
   "vendor/fontawesome/webfonts/fa-brands-400.woff2",
   "vendor/fontawesome/webfonts/fa-solid-900.woff2",
   "vendor/fontawesome/webfonts/fa-regular-400.woff2",
-  "vendor/fonts/barlow-semi-condensed-latin-400-normal.woff2",
-  "vendor/fonts/barlow-semi-condensed-latin-500-normal.woff2",
-  "vendor/fonts/barlow-semi-condensed-latin-600-normal.woff2",
+  "vendor/fonts/hanken-grotesk-latin-400-normal.woff2",
+  "vendor/fonts/hanken-grotesk-latin-500-normal.woff2",
+  "vendor/fonts/hanken-grotesk-latin-700-normal.woff2",
 ];
 
 self.addEventListener("install", (event) => {

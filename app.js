@@ -5,7 +5,7 @@
 // The page can still be installed from the browser menu (⋮ → Add to Home screen).
 addEventListener("beforeinstallprompt", (e) => e.preventDefault());
 
-// ---- 1. The chip: name, small code, optional photo; then the bio ----
+// ---- 1. Intro: optional photo, name, small subtitle; then the bio ----
 document.getElementById("name").textContent = PROFILE.name;
 const code = document.getElementById("code");
 if (PROFILE.code) code.textContent = PROFILE.code;
@@ -35,9 +35,9 @@ function usernameFromUrl(url) {
   }
 }
 
-// ---- 2. One row ("pin") per link: [ pad + link ][ small QR button ] ----
+// ---- 2. One row per link: [ link ][ small QR button ] ----
 const linksBox = document.getElementById("links");
-for (const [i, link] of LINKS.entries()) {
+for (const link of LINKS) {
   const row = document.createElement("div");
   row.className = "row";
 
@@ -50,9 +50,7 @@ for (const [i, link] of LINKS.entries()) {
     a.target = "_blank";
     a.rel = "noopener";
   }
-  // Gold pad with the pin number (1, 2, 3...), then icon, then text
-  a.innerHTML = `<span class="pad" aria-hidden="true">${i + 1}</span>
-    <i class="${link.icon}" aria-hidden="true"></i>
+  a.innerHTML = `<i class="${link.icon}" aria-hidden="true"></i>
     <span class="text"><span class="label"></span><span class="username"></span></span>`;
   a.querySelector(".label").textContent = link.label;
   const username = link.username ?? usernameFromUrl(link.url);
