@@ -116,7 +116,10 @@ encrypted = encrypted
   .replace(
     "</head>",
     `<style>\n${read("password-page.css")}\n</style>\n` +
-      `<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>\n</head>`
+      // Offline support, and no automatic "Install app" banner for visitors
+      // (you can still install it yourself from the browser menu)
+      `<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");\n` +
+      `addEventListener("beforeinstallprompt", (e) => e.preventDefault());</script>\n</head>`
   );
 fs.writeFileSync(out, encrypted);
 fs.writeFileSync("dist/.nojekyll", "");

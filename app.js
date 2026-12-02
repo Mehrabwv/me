@@ -1,6 +1,10 @@
 // Builds the page from the PROFILE and LINKS in links.js.
 // You normally don't need to edit this file.
 
+// Stop Chrome's automatic "Install app" banner from showing to visitors.
+// The page can still be installed from the browser menu (⋮ → Add to Home screen).
+addEventListener("beforeinstallprompt", (e) => e.preventDefault());
+
 // ---- 1. The chip: name, small code, optional photo; then the bio ----
 document.getElementById("name").textContent = PROFILE.name;
 const code = document.getElementById("code");
