@@ -39,7 +39,8 @@ const LINKS = [
   },
   {
     label: "LinkedIn",
-    url: "https://www.linkedin.com/in/YOUR_USERNAME",      // TODO
+    url: "https://www.linkedin.com/in/mehrab-rahman-383713400/",
+    username: "Mehrab Rahman",   // instead of the long ID at the end of the link
     icon: "fa-brands fa-linkedin",
   },
   {
