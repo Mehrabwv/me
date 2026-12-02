@@ -2,48 +2,72 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mehrab · Links</title>
   <meta name="description" content="All my social profiles and contact links in one place.">
-  <meta name="theme-color" content="#0f172a">
   <!-- Ask Google & other search engines not to list this page -->
   <meta name="robots" content="noindex, nofollow">
 
-  <!-- Icons (Instagram, GitHub, LinkedIn, ...) -->
+  <!-- "Add to Home Screen" support (same tags are added to the password page by build.js) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#E8EBEE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mehrab">
+
+  <!-- Icons and font are served from this site (copied in by build.js) -->
   <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="card">
-    <!-- Filled in by app.js using the info in links.js -->
-    <div id="avatar" class="avatar"></div>
-    <h1 id="name"></h1>
+  <main class="sheet">
+    <!-- The header is drawn as a chip: your name is the part marking -->
+    <header class="chip">
+      <span class="pins" aria-hidden="true"></span>
+      <div class="package">
+        <span class="pin1" aria-hidden="true"></span>
+        <img id="photo" class="photo" alt="" hidden>
+        <div class="marking">
+          <h1 id="name"></h1>
+          <p id="code" class="code"></p>
+        </div>
+      </div>
+      <span class="pins" aria-hidden="true"></span>
+    </header>
+
     <p id="bio" class="bio"></p>
 
-    <nav id="links" class="links"></nav>
+    <!-- Filled in by app.js: one "pin" per link in links.js -->
+    <nav id="links" class="pinout" aria-label="Links"></nav>
 
     <button id="share-btn" class="share-btn" type="button">
-      <i class="fa-solid fa-qrcode"></i> Share this page
+      <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+      <span>Share this page</span>
     </button>
   </main>
 
-  <!-- Pop-up with the QR code -->
+  <!-- QR code sheet -->
   <div id="qr-modal" class="modal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="qr-title">
-      <button id="qr-close" class="close" type="button" aria-label="Close">&times;</button>
+      <span class="grabber" aria-hidden="true"></span>
+      <button id="qr-close" class="close" type="button" aria-label="Close">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
       <h2 id="qr-title">Scan to open</h2>
       <div id="qr" class="qr"></div>
       <p id="qr-url" class="qr-url"></p>
       <div class="modal-actions">
-        <button id="copy-btn" type="button"><i class="fa-regular fa-copy"></i> Copy link</button>
-        <a id="download-btn" download="my-links-qr.png"><i class="fa-solid fa-download"></i> Save QR</a>
+        <button id="copy-btn" type="button"><i class="fa-regular fa-copy" aria-hidden="true"></i> <span>Copy link</span></button>
+        <a id="download-btn" download="my-links-qr.png"><i class="fa-solid fa-download" aria-hidden="true"></i> <span>Save QR</span></a>
       </div>
     </div>
   </div>
 
-  <!-- QR code generator library -->
   <script src="vendor/qrcode.min.js"></script>
-  <!-- Your info, then the code that builds the page -->
   <script src="links.js"></script>
   <script src="app.js"></script>
 </body>

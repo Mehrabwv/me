@@ -27,7 +27,12 @@ function copyVendor(dest) {
     "node_modules/@fortawesome/fontawesome-free/css/all.min.css": "fontawesome/css/all.min.css",
     "node_modules/@fortawesome/fontawesome-free/webfonts": "fontawesome/webfonts",
     "node_modules/@fortawesome/fontawesome-free/LICENSE.txt": "fontawesome/LICENSE.txt",
+    "node_modules/@fontsource/barlow-semi-condensed/LICENSE": "fonts/barlow-LICENSE.txt",
   };
+  for (const weight of [400, 500, 600]) {
+    const font = `barlow-semi-condensed-latin-${weight}-normal.woff2`;
+    files[`node_modules/@fontsource/barlow-semi-condensed/files/${font}`] = `fonts/${font}`;
+  }
   for (const [from, to] of Object.entries(files)) {
     if (!fs.existsSync(from)) fail(`${from} is missing. Run "npm ci" first.`);
     fs.cpSync(from, `${dest}/${to}`, { recursive: true });
@@ -79,25 +84,48 @@ fs.writeFileSync("build-tmp/index.html", html);
 staticrypt(
   "build-tmp/index.html",
   "-d", "dist",
-  "--remember", "30",                       // "Remember me" lasts 30 days
-  "--template-title", "Links",
+  "--remember", "365",                      // "Remember me" lasts a year (handy for the home-screen app)
+  "--template-title", "Mehrab",
   "--template-instructions", "This page is private. Scan the QR code you were given, or enter the password.",
   "--template-button", "Open",
+  "--template-placeholder", "Password",
   "--template-color-primary", "#8c1d40",
-  "--template-color-secondary", "#f1f5f9"
+  "--template-color-secondary", "#E8EBEE"
 );
 fs.rmSync("build-tmp", { recursive: true, force: true });
 
-// ---- 4. noindex on the password page too ----
+// ---- 4. Password page: noindex, home-screen app tags, matching style ----
 const out = "dist/index.html";
 let encrypted = read(out);
-if (!encrypted.includes("<head>")) fail("Unexpected StatiCrypt output (no <head>).");
-encrypted = encrypted.replace("<head>", '<head>\n<meta name="robots" content="noindex, nofollow">');
+if (!encrypted.includes("<head>") || !encrypted.includes("</head>")) fail("Unexpected StatiCrypt output (no <head>).");
+
+// Reuse index.html's <meta>/<link> tags for the app (manifest, icons, theme color...)
+const appTags = read("index.html")
+  .split("\n")
+  .filter((line) => /<meta name="(robots|theme-color|apple-|mobile-web-app)|<link rel="(manifest|icon|apple-touch-icon)"/.test(line))
+  .map((line) => line.trim())
+  .join("\n");
+if (!appTags.includes('rel="manifest"')) fail("index.html is missing the home-screen app tags.");
+
+encrypted = encrypted
+  .replace(/<meta name="viewport"[^>]*>/, "") // replaced below with one that handles the iPhone notch
+  .replace(
+    "<head>",
+    `<head>\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n${appTags}`
+  )
+  .replace(
+    "</head>",
+    `<style>\n${read("password-page.css")}\n</style>\n` +
+      `<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");</script>\n</head>`
+  );
 fs.writeFileSync(out, encrypted);
 fs.writeFileSync("dist/.nojekyll", "");
 
-// ---- 5. Libraries the decrypted page loads (icons + QR) ----
+// ---- 5. Files the pages load: libraries, font, icons, app manifest, offline support ----
 copyVendor("dist/vendor");
+fs.cpSync("icons", "dist/icons", { recursive: true });
+fs.copyFileSync("manifest.webmanifest", "dist/manifest.webmanifest");
+fs.writeFileSync("dist/sw.js", read("sw.js").replace("__BUILD__", Date.now().toString(36)));
 
 console.log("Built encrypted site in dist/");
 

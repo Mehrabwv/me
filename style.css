@@ -1,185 +1,404 @@
-/* Colors in one place — change these to re-theme the page */
-:root {
-  --bg: #f1f5f9;
-  --card: #ffffff;
-  --text: #0f172a;
-  --muted: #64748b;
-  --button: #0f172a;
-  --button-text: #ffffff;
-  --accent: #8c1d40;   /* ASU maroon */
-  --accent-2: #ffc627; /* ASU gold */
+/* ================================================================
+   Design: the page is a chip. The header is an IC package with your
+   name as the part marking; the links are its pinout, each on a gold
+   pad along one copper trace.
+   Change colors here (light mode first, dark mode below).
+   ================================================================ */
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 400;
+  font-display: swap;
+  src: url("vendor/fonts/barlow-semi-condensed-latin-400-normal.woff2") format("woff2");
 }
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 500;
+  font-display: swap;
+  src: url("vendor/fonts/barlow-semi-condensed-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-weight: 600;
+  font-display: swap;
+  src: url("vendor/fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2");
+}
+
+:root {
+  --silicon: #E8EBEE;   /* page background */
+  --surface: #F6F7F8;   /* QR sheet, pressed rows */
+  --ink: #1A1D21;       /* main text */
+  --muted: #5C636B;     /* usernames, bio */
+  --rule: #CDD2D7;      /* dividers */
+  --epoxy: #24272C;     /* chip body */
+  --etch: #E4E6E9;      /* name on the chip */
+  --etch-dim: #8D939B;  /* code on the chip */
+  --gold: #C49A3A;      /* pins and pads */
+  --trace: #D9BC78;     /* the line joining the pads */
+  --maroon: #8C1D40;    /* pin 1, focus, pressed pad (ASU maroon) */
+  --on-maroon: #FFFFFF;
+
+  --font: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --pad: 30px;          /* gold pad size */
+  color-scheme: light;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0b1120;
-    --card: #111827;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --button: #1f2937;
-    --button-text: #f1f5f9;
+    --silicon: #121417;
+    --surface: #1C1F23;
+    --ink: #E6E8EB;
+    --muted: #979EA7;
+    --rule: #2A2E34;
+    --epoxy: #2B2F35;
+    --etch: #E4E6E9;
+    --etch-dim: #8D939B;
+    --gold: #B8963F;
+    --trace: #5E4F2C;
+    --maroon: #C2456E;
+    color-scheme: dark;
   }
 }
 
 * { box-sizing: border-box; }
 
+html { -webkit-text-size-adjust: 100%; }
+
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--silicon);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+  /* keep clear of the notch / home bar when installed as an app */
+  padding:
+    max(28px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+
+.sheet {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 3px;
+}
+
+/* ---------------- The chip ---------------- */
+
+.chip { margin: 8px 0 22px; }
+
+/* A row of gold leads: each 26px tile is gap + 8px lead + gap; "round"
+   stretches the tiles slightly so a whole number fits and both ends match */
+.pins {
+  display: block;
+  height: 11px;
+  margin: 0 18px;
+  background: linear-gradient(to right, transparent 9px, var(--gold) 9px 17px, transparent 17px) 0 0 / 26px 100% round;
+}
+
+.package {
+  position: relative;
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 48px 16px;
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  align-items: center;
+  gap: 16px;
+  min-height: 132px;
+  padding: 22px 22px 20px 30px;
+  border-radius: 7px;
+  background: var(--epoxy);
+  /* faint moulded edge, like a real package */
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), inset 0 -2px 0 rgb(0 0 0 / 0.25);
 }
 
-.card {
-  width: 100%;
-  max-width: 420px;
-  text-align: center;
-}
-
-.avatar {
-  width: 104px;
-  height: 104px;
-  margin: 0 auto 16px;
+/* Pin 1 indicator */
+.pin1 {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  font-size: 36px;
-  font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 0 4px var(--card), 0 0 0 6px var(--accent);
+  background: var(--maroon);
 }
-.avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-h1 { margin: 0 0 6px; font-size: 1.6rem; }
-.bio { margin: 0 0 28px; color: var(--muted); line-height: 1.4; }
-
-.links { display: flex; flex-direction: column; gap: 12px; }
-
-/* One row = big link button + small square QR button */
-.row { display: flex; gap: 8px; }
-
-.qr-btn {
-  flex: 0 0 56px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--button);
-  color: var(--button-text);
-  font-size: 1.3rem;
-  cursor: pointer;
-  opacity: 0.85;
-  transition: transform 0.15s, opacity 0.15s;
+.photo {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
 }
-.qr-btn:hover, .qr-btn:focus-visible { opacity: 1; transform: translateY(-2px); }
+
+.marking { min-width: 0; }
+
+h1 {
+  margin: 0;
+  color: var(--etch);
+  font-size: clamp(2.5rem, 13vw, 3.25rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.code {
+  margin: 8px 0 0;
+  color: var(--etch-dim);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.bio {
+  margin: 0 0 26px;
+  max-width: 34em;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* ---------------- The pinout (links) ---------------- */
+
+.pinout {
+  position: relative;
+  margin: 0;
+}
+
+/* The copper trace running through every pad */
+.pinout::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: calc(var(--pad) / 2 - 1px);
+  width: 2px;
+  background: var(--trace);
+}
+
+.row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+.row:last-child { border-bottom: 0; }
 
 .link {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px 20px;
-  border-radius: 14px;
-  background: var(--button);
-  color: var(--button-text);
+  gap: 16px;
+  min-height: 72px;
+  padding: 10px 6px 10px 0;
+  color: inherit;
   text-decoration: none;
-  font-weight: 600;
-  font-size: 1.05rem;
-  transition: transform 0.15s, box-shadow 0.15s;
+  border-radius: 8px;
 }
-.link i { width: 24px; font-size: 1.35rem; text-align: center; }
-.link .text {           /* label on top, username underneath */
-  flex: 1;
+
+/* Gold pad with the pin number */
+.pad {
+  position: relative;  /* sits above the trace */
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--pad);
+  height: var(--pad);
+  border-radius: 4px;
+  background: var(--gold);
+  color: #1A1D21;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.link i {
+  flex: none;
+  width: 22px;
+  font-size: 1.3rem;
+  text-align: center;
+  color: var(--ink);
+}
+
+.text {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  margin-right: 38px;    /* same width as the icon, keeps text centered */
-  min-width: 0;          /* lets long usernames shrink instead of overflowing */
+  min-width: 0;
 }
-.link .username {
-  max-width: 100%;
-  font-size: 0.8rem;
-  font-weight: 400;
-  opacity: 0.7;
+
+.label {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.username {
+  color: var(--muted);
+  font-size: 0.98rem;
   overflow: hidden;
-  text-overflow: ellipsis;  /* very long usernames end in "…" */
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
-.link:hover, .link:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgb(0 0 0 / 0.18);
+
+/* Tapping a link "connects" its pad */
+.link:active .pad,
+.link:focus-visible .pad {
+  background: var(--maroon);
+  color: var(--on-maroon);
+}
+/* Hover only on devices with a mouse (on phones a tap would leave it stuck) */
+@media (hover: hover) {
+  .link:hover .pad { background: var(--maroon); color: var(--on-maroon); }
+  .qr-btn:hover { color: var(--ink); border-color: var(--muted); }
 }
 
-.share-btn {
-  margin-top: 28px;
-  padding: 10px 18px;
-  border: 1px solid var(--muted);
-  border-radius: 999px;
+.qr-btn {
+  flex: none;
+  align-self: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
   background: transparent;
   color: var(--muted);
-  font: inherit;
+  font-size: 1.2rem;
   cursor: pointer;
 }
-.share-btn:hover { color: var(--text); border-color: var(--text); }
+.qr-btn:active {
+  color: var(--ink);
+  border-color: var(--muted);
+}
 
-/* ---- QR pop-up ---- */
+/* ---------------- Share ---------------- */
+
+.share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 26px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--epoxy);
+  color: var(--etch);
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.share-btn:active { background: var(--maroon); color: var(--on-maroon); }
+
+/* ---------------- QR sheet ---------------- */
+
 .modal {
   position: fixed;
   inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgb(0 0 0 / 0.55);
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;     /* bottom sheet on phones */
+  justify-content: center;
+  background: rgb(10 12 14 / 0.5);
 }
 .modal[hidden] { display: none; }
 
 .modal-box {
   position: relative;
   width: 100%;
-  max-width: 320px;
-  padding: 28px 24px 24px;
-  border-radius: 18px;
-  background: var(--card);
+  max-width: 440px;
+  padding: 14px 20px max(20px, env(safe-area-inset-bottom));
+  border-radius: 18px 18px 0 0;
+  background: var(--surface);
   text-align: center;
+  animation: sheet-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.modal-box h2 { margin: 0 0 16px; font-size: 1.2rem; }
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.grabber {
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin: 0 auto 14px;
+  border-radius: 2px;
+  background: var(--rule);
+}
+
+.modal-box h2 {
+  margin: 0 0 16px;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
 
 .close {
   position: absolute;
   top: 8px;
-  right: 12px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
   border: 0;
   background: none;
   color: var(--muted);
-  font-size: 28px;
+  font-size: 1.3rem;
   cursor: pointer;
 }
 
-/* White box behind the QR so it scans even in dark mode */
+/* White behind the QR so it scans in dark mode too */
 .qr {
   display: inline-block;
-  padding: 12px;
-  background: #fff;
-  border-radius: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #FFFFFF;
 }
 .qr img, .qr canvas { display: block; }
 
-.qr-url { margin: 12px 0 16px; font-size: 0.85rem; color: var(--muted); word-break: break-all; }
+.qr-url {
+  margin: 12px 0 18px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  word-break: break-all;
+}
 
 .modal-actions { display: flex; gap: 10px; }
+
 .modal-actions > * {
   flex: 1;
-  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
   border: 0;
-  border-radius: 10px;
-  background: var(--button);
-  color: var(--button-text);
+  border-radius: 8px;
+  background: var(--epoxy);
+  color: var(--etch);
   font: inherit;
-  font-size: 0.9rem;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+}
+
+/* Wider screens: centered dialog instead of a bottom sheet */
+@media (min-width: 600px) {
+  body { padding-top: 64px; }
+  .modal { align-items: center; padding: 16px; }
+  .modal-box { border-radius: 16px; padding-bottom: 22px; }
+  .grabber { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-box { animation: none; }
+  .pad { transition: none; }
 }

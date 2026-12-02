@@ -1,23 +1,17 @@
 // Builds the page from the PROFILE and LINKS in links.js.
 // You normally don't need to edit this file.
 
-// ---- 1. Profile: photo (or initials), name, bio ----
-const avatar = document.getElementById("avatar");
+// ---- 1. The chip: name, small code, optional photo; then the bio ----
+document.getElementById("name").textContent = PROFILE.name;
+const code = document.getElementById("code");
+if (PROFILE.code) code.textContent = PROFILE.code;
+else code.remove();
 if (PROFILE.photo) {
-  const img = document.createElement("img");
+  const img = document.getElementById("photo");
   img.src = PROFILE.photo;
   img.alt = PROFILE.name;
-  avatar.appendChild(img);
-} else {
-  // No photo: show initials, e.g. "Mehrab Smith" -> "MS"
-  avatar.textContent = PROFILE.name
-    .split(" ")
-    .map((word) => word[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
+  img.hidden = false;
 }
-document.getElementById("name").textContent = PROFILE.name;
 document.getElementById("bio").textContent = PROFILE.bio;
 
 // Guess the username from a link when links.js doesn't give one:
@@ -37,9 +31,9 @@ function usernameFromUrl(url) {
   }
 }
 
-// ---- 2. One row per link: [ big link button ][ small QR button ] ----
+// ---- 2. One row ("pin") per link: [ pad + link ][ small QR button ] ----
 const linksBox = document.getElementById("links");
-for (const link of LINKS) {
+for (const [i, link] of LINKS.entries()) {
   const row = document.createElement("div");
   row.className = "row";
 
@@ -52,7 +46,9 @@ for (const link of LINKS) {
     a.target = "_blank";
     a.rel = "noopener";
   }
-  a.innerHTML = `<i class="${link.icon}"></i>
+  // Gold pad with the pin number (1, 2, 3...), then icon, then text
+  a.innerHTML = `<span class="pad" aria-hidden="true">${i + 1}</span>
+    <i class="${link.icon}" aria-hidden="true"></i>
     <span class="text"><span class="label"></span><span class="username"></span></span>`;
   a.querySelector(".label").textContent = link.label;
   const username = link.username ?? usernameFromUrl(link.url);
@@ -65,7 +61,7 @@ for (const link of LINKS) {
   qrBtn.type = "button";
   qrBtn.title = `QR code for ${link.label}`;
   qrBtn.setAttribute("aria-label", qrBtn.title);
-  qrBtn.innerHTML = '<i class="fa-solid fa-qrcode"></i>';
+  qrBtn.innerHTML = '<i class="fa-solid fa-qrcode" aria-hidden="true"></i>';
   qrBtn.addEventListener("click", () => showQR(link.url, `Scan for ${link.label}`, link.label));
 
   row.append(a, qrBtn);

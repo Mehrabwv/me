@@ -4,9 +4,10 @@
 // ============================================================
 
 const PROFILE = {
-  name: "Mehrab",                       // Your name, shown at the top
-  bio: "Electrical Engineering @ ASU · Arduino & hardware projects",
-  photo: "",                            // e.g. "photo.jpg" (put the file in this repo). Leave "" to show your initials.
+  name: "Mehrab",                       // Your name, "etched" on the chip at the top
+  code: "EE ASU 2030",                  // Small marking under your name, like a chip's part number
+  bio: "Electrical engineering student at ASU. I build things with ESP32s, PCBs and 3D printers.",
+  photo: "",                            // e.g. "photo.jpg" (put the file in this repo). Leave "" for no photo.
 };
 
 // Each entry becomes one button on the page, in this order.
