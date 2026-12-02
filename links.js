@@ -29,7 +29,7 @@ const PROFILE = {
 const LINKS = [
   {
     label: "Instagram",
-    url: "https://instagram.com/its_me.hrab",            // TODO
+    url: "https://instagram.com/its_me.hrab",
     icon: "fa-brands fa-instagram",
   },
   {
@@ -44,7 +44,7 @@ const LINKS = [
   },
   {
     label: "Email",
-    url: "mailto:YOUR_EMAIL@example.com",                  // TODO
+    url: "mailto:mehrab.schools@gmail.com",
     icon: "fa-solid fa-envelope",
   },
 ];
