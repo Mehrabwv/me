@@ -240,7 +240,10 @@ h1 {
   background: var(--raised);
   text-align: center;
   animation: sheet-up 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  touch-action: none;   /* the sheet handles swipes itself (swipe down to close) */
+  cursor: grab;
 }
+.modal-box button, .modal-box a { cursor: pointer; }
 
 @keyframes sheet-up {
   from { transform: translateY(100%); }

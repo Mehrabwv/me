@@ -116,13 +116,61 @@ document.getElementById("qr-close").addEventListener("click", closeModal);
 modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); }); // click outside
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
+// Swipe the sheet down to close it (the bar at the top is the handle).
+// Dragging it down 80px, or flicking it downwards, closes it; anything less springs back.
+const sheet = modal.querySelector(".modal-box");
+let dragStartY = null, dragY = 0;
+let lastY = 0, lastTime = 0, speed = 0; // speed of the finger as it lifts, in px per ms
+
+sheet.addEventListener("pointerdown", (e) => {
+  if (e.target.closest("button, a")) return; // let the buttons work normally
+  dragStartY = lastY = e.clientY;
+  lastTime = performance.now();
+  dragY = speed = 0;
+  sheet.style.transition = "none";
+  sheet.setPointerCapture(e.pointerId);
+});
+
+sheet.addEventListener("pointermove", (e) => {
+  if (dragStartY === null) return;
+  const now = performance.now();
+  if (now > lastTime) speed = (e.clientY - lastY) / (now - lastTime);
+  lastY = e.clientY;
+  lastTime = now;
+  dragY = Math.max(0, e.clientY - dragStartY); // only downwards
+  sheet.style.transform = `translateY(${dragY}px)`;
+});
+
+function endDrag() {
+  if (dragStartY === null) return;
+  dragStartY = null;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  sheet.style.transition = reduceMotion ? "none" : "transform 180ms ease";
+  if (dragY > 80 || (dragY > 20 && speed > 0.3)) {
+    sheet.style.transform = "translateY(100%)"; // slide away, then close
+    setTimeout(() => {
+      closeModal();
+      sheet.style.transform = "";
+      sheet.style.transition = "";
+    }, reduceMotion ? 0 : 180);
+  } else {
+    sheet.style.transform = ""; // spring back
+  }
+}
+sheet.addEventListener("pointerup", endDrag);
+sheet.addEventListener("pointercancel", endDrag);
+
 document.getElementById("copy-btn").addEventListener("click", async (e) => {
   const btn = e.currentTarget;
   try {
     await navigator.clipboard.writeText(currentText);
     btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
   } catch {
-    btn.textContent = "Copy failed";
+    // Copying is blocked here: show the full link and select it so it can be copied by hand
+    const urlText = document.getElementById("qr-url");
+    urlText.textContent = currentText;
+    getSelection().selectAllChildren(urlText);
+    btn.textContent = "Link selected";
   }
   setTimeout(() => (btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy link'), 1500);
 });
