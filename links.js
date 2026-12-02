@@ -28,9 +28,16 @@ const PROFILE = {
 
 const LINKS = [
   {
-    label: "Instagram",
-    url: "https://instagram.com/its_me.hrab",
-    icon: "fa-brands fa-instagram",
+    label: "LinkedIn",
+    url: "https://www.linkedin.com/in/mehrab-rahman-383713400/",
+    username: "Mehrab Rahman",   // instead of the long ID at the end of the link
+    icon: "fa-brands fa-linkedin",
+  },
+  {
+    label: "Resume",
+    url: "https://drive.google.com/file/d/1R7cC50CFJHyBki0lXM14AKaNRbyvTOO5/view",
+    username: "View PDF",
+    icon: "fa-solid fa-file-pdf",
   },
   {
     label: "GitHub",
@@ -38,14 +45,13 @@ const LINKS = [
     icon: "fa-brands fa-github",
   },
   {
-    label: "LinkedIn",
-    url: "https://www.linkedin.com/in/mehrab-rahman-383713400/",
-    username: "Mehrab Rahman",   // instead of the long ID at the end of the link
-    icon: "fa-brands fa-linkedin",
-  },
-  {
     label: "Email",
     url: "mailto:mehrab.schools@gmail.com",
     icon: "fa-solid fa-envelope",
+  },
+  {
+    label: "Instagram",
+    url: "https://instagram.com/its_me.hrab",
+    icon: "fa-brands fa-instagram",
   },
 ];
