@@ -1,0 +1,30 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "io.github.mehrabwv.links"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "io.github.mehrabwv.links"
+        minSdk 29          // Android 10 and newer
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Personal app installed from GitHub, not the Play Store: sign it with the
+            // build machine's debug key (kept between builds so updates install over the old app)
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

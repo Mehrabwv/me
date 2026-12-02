@@ -75,6 +75,12 @@ for (const link of LINKS) {
 // link that unlocks the page automatically, so the Share QR lets people in
 // without typing the password. Locally it's just the normal address.
 const pageUrl = window.SHARE_URL || window.location.href.split("#")[0];
+
+// Inside the Android app (android/ folder) the page can also share by NFC tap,
+// set full brightness and save QR images. In a normal browser `app` is undefined.
+const app = window.AndroidApp;
+if (app) app.setPageLink(pageUrl);
+
 const modal = document.getElementById("qr-modal");
 const sheet = modal.querySelector(".modal-box");
 
@@ -107,8 +113,19 @@ function showQR(text, title, name) {
     if (canvas) download.href = canvas.toDataURL("image/png");
   }, 50);
 
+  // In the app with NFC on: say that tapping phones shares this same link
+  document.getElementById("nfc-hint").hidden = !(app && app.nfcReady());
+
   openModal();
 }
+
+// In the app, "Save QR" saves to Photos (the app's web view can't download files)
+document.getElementById("download-btn").addEventListener("click", (e) => {
+  if (!app) return;
+  e.preventDefault();
+  const a = e.currentTarget;
+  if (a.href) app.saveImage(a.href, a.download);
+});
 
 let currentText = pageUrl; // what "Copy link" copies
 
@@ -149,6 +166,7 @@ function openModal() {
   sheet.style.transition = "";
   modal.hidden = false;
   document.documentElement.classList.add("sheet-open"); // page behind can't scroll
+  if (app) app.qrShown(true, currentText); // app: full brightness, NFC shares this link
 }
 
 function closeModal() {
@@ -160,6 +178,7 @@ function closeModal() {
   sheet.style.transform = "";
   sheet.style.transition = "";
   document.documentElement.classList.remove("sheet-open");
+  if (app) app.qrShown(false, ""); // app: normal brightness, NFC shares the page again
 }
 
 document.getElementById("qr-close").addEventListener("click", closeModal);

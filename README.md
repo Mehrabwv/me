@@ -32,6 +32,14 @@ Update the `SITE_PASSWORD` secret, then re-run the workflow. ⚠️ This **chang
 
 It opens full-screen with its own chip icon, and works offline after the first visit. The home-screen app stores its unlock separately from the browser, so enter the password once and tick **Remember me** (it lasts a year).
 
+## Android app (NFC tap to share)
+`android/` is a small Android app that shows this page and adds what a website can't do:
+- **Tap to share:** while the app is open, another phone can tap yours (NFC) to open your page. If a QR sheet is open, the tap shares that link instead.
+- **Full brightness** and screen kept on while a QR code is showing.
+- **Save QR** saves the image to Photos (Pictures/Mehrab).
+
+GitHub Actions (`.github/workflows/android.yml`) builds it whenever `android/` changes. Download **mehrab-links.apk** from the [Android app release](https://github.com/mehrabwv/me/releases/tag/android-app) on your phone and open it to install (allow Chrome to install apps when asked). NFC must be on, and the phone unlocked with the app open.
+
 ## QR codes
 - **Share this page** shows a QR code for the whole page, with the unlock code included.
 - The small **QR button** next to each link shows a QR code for just that profile.

@@ -329,6 +329,15 @@ h1 {
   word-break: break-all;
 }
 
+/* Android app only: "Or tap phones to share this link" */
+.nfc-hint {
+  margin: -8px 0 18px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.nfc-hint i { margin-right: 6px; color: var(--accent); }
+
 .modal-actions { display: flex; gap: 10px; }
 
 .modal-actions > * {
