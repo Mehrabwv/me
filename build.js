@@ -17,6 +17,31 @@ const SITE_URL = "https://mehrabwv.github.io/me/";
 // the same: changing it changes the share link, so printed QR codes stop working.
 const SALT = "cd5f0a841cd499722fb40061aea55b7c";
 
+// The icon font and QR library are served from this site (copied out of
+// node_modules, installed by `npm ci`) instead of an outside CDN, so no other
+// server can change the page or see who visits it.
+function copyVendor(dest) {
+  const files = {
+    "node_modules/qrcodejs/qrcode.min.js": "qrcode.min.js",
+    "node_modules/qrcodejs/LICENSE": "qrcode-LICENSE.txt",
+    "node_modules/@fortawesome/fontawesome-free/css/all.min.css": "fontawesome/css/all.min.css",
+    "node_modules/@fortawesome/fontawesome-free/webfonts": "fontawesome/webfonts",
+    "node_modules/@fortawesome/fontawesome-free/LICENSE.txt": "fontawesome/LICENSE.txt",
+  };
+  for (const [from, to] of Object.entries(files)) {
+    if (!fs.existsSync(from)) fail(`${from} is missing. Run "npm ci" first.`);
+    fs.cpSync(from, `${dest}/${to}`, { recursive: true });
+  }
+}
+
+// `node build.js vendor`: only copy the libraries into ./vendor, so index.html
+// can be previewed locally without a password or encryption.
+if (process.argv[2] === "vendor") {
+  copyVendor("vendor");
+  console.log("Copied libraries into vendor/");
+  process.exit(0);
+}
+
 const password = process.env.SITE_PASSWORD;
 if (!password) fail("SITE_PASSWORD is not set. Add it under Settings → Secrets and variables → Actions.");
 if (password.length < 14) fail("SITE_PASSWORD must be at least 14 characters so it can't be guessed by brute force.");
@@ -70,6 +95,9 @@ if (!encrypted.includes("<head>")) fail("Unexpected StatiCrypt output (no <head>
 encrypted = encrypted.replace("<head>", '<head>\n<meta name="robots" content="noindex, nofollow">');
 fs.writeFileSync(out, encrypted);
 fs.writeFileSync("dist/.nojekyll", "");
+
+// ---- 5. Libraries the decrypted page loads (icons + QR) ----
+copyVendor("dist/vendor");
 
 console.log("Built encrypted site in dist/");
 

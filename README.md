@@ -41,8 +41,10 @@ In the pop-up, **Copy link** copies that QR's link and **Save QR** downloads it 
 | `app.js` | Builds the buttons and the QR pop-up from `links.js` |
 | `build.js` | Bundles and encrypts the site (run by GitHub Actions) |
 | `.github/workflows/deploy.yml` | Runs `build.js` and publishes to GitHub Pages |
-| `package.json` | Pins the StatiCrypt version used by the build |
+| `package.json` | Pins the versions of StatiCrypt, the icon font (Font Awesome) and the QR library |
+
+The icon font and QR library are copied from `node_modules` into the published site at build time, so the page loads nothing from outside servers.
 
 ## Previewing locally (optional)
-Open `index.html` through any local web server to see the unencrypted page.
-To test the encrypted build, run `npm ci` and then `SITE_PASSWORD='your-long-password' node build.js`, and open `dist/index.html`.
+Run `npm ci`, then `node build.js vendor` (copies the libraries into `vendor/`). Then open `index.html` through any local web server to see the unencrypted page.
+To test the encrypted build, run `SITE_PASSWORD='your-long-password' node build.js`, and open `dist/index.html` through a local web server.
