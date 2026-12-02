@@ -77,6 +77,15 @@ body {
   margin: 0 auto;
 }
 
+/* Phones: the page fills the screen and the Share button sits at the bottom.
+   With more links than fit on screen, it simply follows the last one. */
+@media (max-width: 599px) {
+  body { display: flex; flex-direction: column; }
+  .sheet { flex: 1; width: 100%; display: flex; flex-direction: column; }
+  .sheet > .share-btn { margin-top: auto; } /* beats the 32px rule further down */
+  .links { margin-bottom: 32px; } /* minimum gap above the button */
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -207,7 +216,7 @@ h1 {
   gap: 10px;
   width: 100%;
   min-height: 56px;
-  margin-top: 32px;
+  margin-top: 32px; /* wider screens; phones use margin-top: auto above */
   border: 0;
   border-radius: 14px;
   background: var(--ink);
